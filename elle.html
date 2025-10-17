@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Love Confession ♥</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #FFDEE9;
+      --bg2: #B5FFFC;
+      --card: rgba(255,255,255,0.85);
+      --accent: #ff5470;
+      --muted: #666666;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 10%, var(--bg1), transparent 25%), radial-gradient(circle at 90% 90%, var(--bg2), transparent 25%), linear-gradient(135deg,#fdf6f9,#f7fcff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:100%;
+      max-width:860px;
+      background:var(--card);
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(16,24,40,0.12);
+      padding:36px;
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:28px;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .left{
+      padding-right:8px;
+    }
+
+    h1{
+      margin:0 0 10px 0;
+      font-size:28px;
+      letter-spacing:0.2px;
+      color:#222;
+    }
+    p.lead{margin:0 0 20px 0;color:var(--muted)}
+
+    .note{
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+      border-radius:12px;
+      padding:18px;
+      font-size:15px;
+      line-height:1.5;
+      color:#222;
+      min-height:140px;
+      display:flex;
+      align-items:center;
+    }
+
+    .right{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+    }
+
+    .heart{
+      width:120px;height:120px;display:inline-block;position:relative;transform:rotate(-45deg);
+      animation:beat 1s ease-in-out infinite;
+    }
+    .heart:before,.heart:after{
+      content:"";position:absolute;background:var(--accent);border-radius:50%;width:120px;height:120px;top:0;left:0;
+    }
+    .heart:after{left:60px}
+    .heart:before{top:-60px}
+    .heart > i{
+      position:absolute;left:25px;top:20px;display:block;width:70px;height:70px;background:var(--accent);border-radius:8px;transform:rotate(45deg);
+      box-shadow:0 6px 18px rgba(255,84,112,0.28);
+    }
+
+    @keyframes beat{
+      0%{transform:scale(1) rotate(-45deg)}
+      30%{transform:scale(1.12) rotate(-45deg)}
+      60%{transform:scale(0.98) rotate(-45deg)}
+      100%{transform:scale(1) rotate(-45deg)}
+    }
+
+    .reveal-btn{
+      border:0;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff7b9a);color:white;font-weight:600;cursor:pointer;
+      box-shadow:0 8px 18px rgba(255,84,112,0.18);
+    }
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Typewriter area */
+    .confession{
+      margin-top:18px;
+      font-size:17px;
+      line-height:1.6;
+      min-height:120px;
+      white-space:pre-wrap;
+      color:#1a1a1a;
+      background:linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+      border-radius:10px;padding:16px;border:1px solid rgba(0,0,0,0.03);
+    }
+
+    .controls{display:flex;gap:10px;align-items:center}
+
+    /* Responsive */
+    @media (max-width:860px){
+      .card{grid-template-columns:1fr;padding:24px}
+      .heart{width:92px;height:92px}
+      .heart:after{left:46px}
+      .heart:before{top:-46px}
+      .right{flex-direction:row}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <section class="left">
+      <h1>HOYYY ELLE,</h1>
+      <p class="lead">BASAHIN MO TO TAENA KA EHHH.</p>
+
+      <div class="note">
+        <div style="width:100%">
+          <strong style="display:block;margin-bottom:8px">WAG MOKO TAWANAN AWIT SAYOOO</strong>
+          <div class="small">PINDUTIN MO YUNG<em>REAVEL</em> AYUSIN MO MASASAPAK TALAGA KITA. JUST <em> SMILE</em> MAGANDA KA PALAGIII ♡♡♡.</div>
+        </div>
+      </div>
+
+      <div class="confession" id="confession" aria-live="polite"></div>
+
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+        <div class="controls">
+          <button class="reveal-btn" id="revealBtn">Reveal</button>
+          <button class="reveal-btn" id="resetBtn" style="background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--accent);box-shadow:none">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="right" aria-hidden="true">
+      <div class="heart" title="heart"><i></i></div>
+      <div style="text-align:center">
+        <div style="font-weight:600">ILOVEYOUUU.</div>
+        <div class="small">(but there's a little more...)</div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // The confession text — edit this to write your own message.
+    const CONFESSION_TEXT = `Alam mo ba taena ka HAHAHAHAH! 
+    
+  GUSTO KO LANG SABIHIN SAYO NA, DI KITA NAGUSTOHAN KASI MAGANDA NOR SA DATING MO
+  NAGUSTOHAN KITA KASI SA UGALI MO, IM REALLY CRAZY TO SAY THIS BUT DAMNN!
+  I CANT HELP MYSELF REALIZING NA GANITO AKO, 
+    
+    POTEK KA KASI SABI GAME PAL LANG BAT NAGKAGUSTO SAYO!! PERO FOR REAL ILIKEYOUU ELLE!
+    ILOVEYOUUU, I KNOW HOW FUNNT IS IT PERO I DO, I REALLY DO. GUSTO KITA!`;
+
+    const el = document.getElementById('confession');
+    const revealBtn = document.getElementById('revealBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    let typing = null;
+
+    function typeText(text, target, speed = 30){
+      clearInterval(typing);
+      target.textContent = '';
+      let i = 0;
+      typing = setInterval(()=>{
+        target.textContent += text.charAt(i);
+        i++;
+        if(i >= text.length){
+          clearInterval(typing);
+          typing = null;
+        }
+      }, speed);
+    }
+
+    revealBtn.addEventListener('click', ()=>{
+      if(typing) return; // already typing
+      typeText(CONFESSION_TEXT, el, 28);
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      clearInterval(typing);
+      typing = null;
+      el.textContent = '';
+    });
+
+    // Optional: support pressing Enter to reveal
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter') revealBtn.click();
+    });
+  </script>
+</body>
+</html>
